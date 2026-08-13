@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+CODEX_TASK_*
+DSH_TASK_*
+dsh_output.md
+codex_output.md
