@@ -1,56 +1,48 @@
 # audio-reminder-mcp
 
-> 🤖 AI-assisted · A college student's learning project
+> 🔊 Let AI agents ping your Windows speakers — system sounds, `.wav` files, or spoken TTS reminders.
 
-**audio-reminder-mcp — MCP server that lets AI agents alert you through your Windows speakers.**
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Python](https://img.shields.io/badge/Python-3.8%2B-blue)](https://www.python.org/) ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+An [MCP](https://modelcontextprotocol.io) server (stdio transport) that gives AI agents direct control over your Windows speakers. When an agent needs your attention, it can play a system alert sound, play any `.wav` file, or **speak a message out loud** via TTS.
 
-An [MCP](https://modelcontextprotocol.io) server (stdio transport) that gives AI agents direct control over your Windows speakers so they can *remind you* — system alert sounds, any `.wav` file, or spoken messages via TTS. Pure Python standard library, **zero third-party dependencies**.
+Pure Python standard library — **zero third-party dependencies**, no `pip install`.
 
-## Why this exists
+## ✨ Features
 
-Most TTS-related MCP servers only *generate audio files*. None of them combine **Windows local system sounds + `.wav` playback + reminder scenarios** out of the box. This server fills that gap: an agent can ping your speakers whenever it needs your attention.
+| | Feature | Description |
+|---|---|---|
+| 🔊 | **System sounds** | 5 built-in Windows alert sounds via `winsound.MessageBeep` — works offline, zero dependencies |
+| 🎵 | **`.wav` playback** | Play any `.wav` file from disk with automatic fallback (MCI → PowerShell → winsound) |
+| 🗣️ | **TTS speak-out** | Speak Chinese / English text aloud via SiliconFlow CosyVoice2 (OpenAI-compatible API) |
+| ⏹️ | **Stop playback** | Immediately stop any currently playing sound |
+| 🔌 | **Any MCP client** | JSON-RPC 2.0 over stdio with LSP-style `Content-Length` framing |
 
-## Features
-
-- 🔊 **5 Windows system sounds** via `winsound.MessageBeep` — zero dependencies, works offline.
-- 🎵 **Play any `.wav` file** from disk.
-- 🗣️ **TTS speak-out** — Chinese/English speech via SiliconFlow CosyVoice2 (OpenAI-compatible API), downloaded to a temp `.wav` and played immediately.
-- ⏹️ **Stop** any currently playing sound.
-- 🔑 TTS API key read **only** from the `SILICONFLOW_API_KEY` environment variable — no hardcoded secrets in source.
-- 📡 JSON-RPC 2.0 over stdio with LSP-style `Content-Length` framing — compatible with any MCP client.
-
-## Tools
+## 🛠️ Tools
 
 | Tool | Parameters | Description |
 |---|---|---|
-| `play_system_sound` | `kind`: `exclamation` / `asterisk` / `hand` / `question` / `beep` | Play a Windows built-in system sound (`winsound.MessageBeep`). |
-| `play_wav` | `file_path` | Play any `.wav` file from disk (`winsound.SND_FILENAME`). |
-| `tts_speak` | `text`, `voice?`, `speed?` | Synthesize speech via SiliconFlow `/v1/audio/speech` → temp `.wav` → play immediately. |
-| `stop_sound` | — | Stop the currently playing sound. |
+| `play_system_sound` | `kind`: `exclamation` / `asterisk` / `hand` / `question` / `beep` | Play a Windows built-in system sound |
+| `play_wav` | `file_path` | Play any `.wav` file from disk |
+| `tts_speak` | `text`, `voice?`, `speed?` | Synthesize speech → temp `.wav` → play immediately |
+| `stop_sound` | — | Stop the currently playing sound |
 
-### TTS details
+> 💡 **Reminder scenario**: have your agent call `tts_speak` with something like *"The build finished, come check it out"* — the speaker speaks it to you.
 
-- Endpoint: `https://api.siliconflow.cn/v1/audio/speech` (OpenAI-compatible)
-- Model: `FunAudioLLM/CosyVoice2-0.5B`
-- Default voice: `FunAudioLLM/CosyVoice2-0.5B:alex`
-- `speed` accepts `0.5` – `2.0` (default `1.0`)
+## 📦 Requirements
 
-## Requirements
+- **Windows** (uses `winsound`, part of the standard library)
+- **Python 3.8+** (standard library only)
+- **TTS API key** (SiliconFlow) — *only* needed for `tts_speak`; all other tools work without it
 
-- Windows (uses `winsound`, part of the standard library)
-- Python 3.8+ (only standard library modules are used)
-- A TTS API key (SiliconFlow) — **only** needed for the `tts_speak` tool; all other tools work without it
-
-## Installation
+## 🚀 Installation
 
 ```bash
 git clone https://github.com/cv588888888888888888888ju/audio-reminder-mcp.git
 cd audio-reminder-mcp
 ```
 
-No `pip install` needed. The server is a single file: `audio_mcp_server.py`.
+No `pip install` needed — the server is a single file: `audio_mcp_server.py`.
 
 Quick sanity check:
 
@@ -58,31 +50,35 @@ Quick sanity check:
 python test_audio_mcp.py
 ```
 
-The TTS test case is auto-skipped when `SILICONFLOW_API_KEY` is not set; all other checks must pass.
+The TTS test case is auto-skipped when no API key is set; all other checks must pass.
 
-## Configuration
+## 🔑 Configuration (TTS only)
 
-The TTS API key is read from the environment variable `SILICONFLOW_API_KEY` at server start. It is **never** stored in source code or config files.
+Set a SiliconFlow API key as an environment variable. **Never** hardcode keys in source code.
 
 ```bash
-export SILICONFLOW_API_KEY=your_key_here   # Windows PowerShell: $env:SILICONFLOW_API_KEY="your_key_here"
+# Windows PowerShell
+$env:SILICONFLOW_API_KEY="sk-xxxxxxxxxxxxxxxx"
 ```
 
-Get a TTS API key at <https://cloud.siliconflow.cn>. All tools except `tts_speak` work without it.
+```bash
+# Linux / macOS (if you run the server elsewhere)
+export SILICONFLOW_API_KEY=sk-xxxxxxxxxxxxxxxx
+```
 
-## Usage
+Get a free API key at <https://cloud.siliconflow.cn>. All tools except `tts_speak` work without a key.
+
+## 🖥️ Usage
 
 ### Hermes Desktop
 
 ```bash
-hermes mcp add audio-mcp --command python --args -u <path>/audio_mcp_server.py --env SILICONFLOW_API_KEY=<key>
+hermes mcp add audio-mcp --command python --args -u C:/path/to/audio-reminder-mcp/audio_mcp_server.py
 ```
 
-> **Note:** on some CLIs, `--env` is intercepted by `argparse` and never reaches the MCP server. If the `tts_speak` tool reports a missing key, just set `SILICONFLOW_API_KEY` as a normal system environment variable before starting the client (see [Configuration](#configuration)).
+### Any MCP client (Claude Desktop / Cursor / etc.)
 
-### Generic MCP clients (Claude Desktop / Cursor / any MCP host)
-
-Add an entry to your MCP client's `config.json` (Claude Desktop) or equivalent settings file:
+Add to your MCP client's `config.json` (or equivalent settings file):
 
 ```json
 {
@@ -100,33 +96,19 @@ Add an entry to your MCP client's `config.json` (Claude Desktop) or equivalent s
 
 `${SILICONFLOW_API_KEY}` is resolved from your environment at client launch.
 
-### Wire protocol
+### Manual wire-protocol test
 
-JSON-RPC 2.0 over stdio with LSP-style `Content-Length` framing. Example frame:
-
-```
-Content-Length: 112
-
-{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"play_system_sound","arguments":{"kind":"exclamation"}}}
-```
-
-You can test it manually:
+JSON-RPC 2.0 over stdio, LSP-style `Content-Length` framing:
 
 ```bash
 printf 'Content-Length: 112\r\n\r\n{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"play_system_sound","arguments":{"kind":"exclamation"}}}' | python -u audio_mcp_server.py
 ```
 
-## Clients
-
-The server was developed and verified against:
+## ✅ Verified clients
 
 1. **Hermes Desktop** (`hermes mcp add` — stdio spawn with environment variables)
-2. **Generic MCP hosts** (any client that supports stdio servers + `env` in config, e.g. Claude Desktop, Cursor)
+2. **Generic MCP hosts** (any client supporting stdio servers + `env` in config)
 
-## Project status
+## 📄 License
 
-Learning project, actively maintained by a college student. Verified working (6/6 acceptance checks) on Windows. Issues and PRs welcome.
-
-## License
-
-[MIT](LICENSE) © `your-github-username`
+[MIT](LICENSE) © [cv588888888888888888888ju](https://github.com/cv588888888888888888888ju)
