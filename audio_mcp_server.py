@@ -9,7 +9,7 @@ Default voice : FunAudioLLM/CosyVoice2-0.5B:alex
 Tools: play_system_sound / play_wav / tts_speak / stop_sound.
 Wire protocol: JSON-RPC 2.0 over stdio with LSP-style Content-Length framing.
 TTS endpoint: https://api.siliconflow.cn/v1/audio/speech (OpenAI-compatible).
-API key is read from env var SILICONFLOW_API_KEY (set by Hermes Desktop spawn).
+TTS API key is read from env var SILICONFLOW_API_KEY (set by Hermes Desktop spawn).
 """
 
 import json

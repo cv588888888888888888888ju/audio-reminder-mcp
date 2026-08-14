@@ -18,7 +18,7 @@
 - 🎵 **播放任意 `.wav` 文件**。
 - 🗣️ **TTS 语音喊话** —— 中文/英文，SiliconFlow CosyVoice2（OpenAI 兼容 API），下载为临时 wav 后立即播放。
 - ⏹️ **停止**当前正在播放的声音。
-- 🔑 API key **只**从环境变量 `SILICONFLOW_API_KEY` 读取——源码零硬编码。
+- 🔑 TTS API key **只**从环境变量 `SILICONFLOW_API_KEY` 读取——源码零硬编码。
 - 📡 JSON-RPC 2.0 over stdio，LSP 风格 `Content-Length` 帧——兼容任意 MCP 客户端。
 
 ## 工具清单
@@ -41,7 +41,7 @@
 
 - Windows（使用 `winsound`，标准库自带）
 - Python 3.8+（仅用标准库）
-- SiliconFlow API key——**仅** `tts_speak` 工具需要；其余工具无需 key 即可使用
+- TTS API key（SiliconFlow）——**仅** `tts_speak` 工具需要；其余工具无需 key 即可使用
 
 ## 安装
 
@@ -62,13 +62,13 @@ python test_audio_mcp.py
 
 ## 配置
 
-API key 在服务器启动时从环境变量 `SILICONFLOW_API_KEY` 读取，**绝不**写入源码或配置文件。
+TTS API key 在服务器启动时从环境变量 `SILICONFLOW_API_KEY` 读取，**绝不**写入源码或配置文件。
 
 ```bash
 export SILICONFLOW_API_KEY=your_key_here   # Windows PowerShell: $env:SILICONFLOW_API_KEY="your_key_here"
 ```
 
-在 <https://cloud.siliconflow.cn> 申请 key。除 `tts_speak` 外的所有工具都无需 key。
+在 <https://cloud.siliconflow.cn> 申请 TTS API key。除 `tts_speak` 外的所有工具都无需 key。
 
 ## 使用
 

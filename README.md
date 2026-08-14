@@ -18,7 +18,7 @@ Most TTS-related MCP servers only *generate audio files*. None of them combine *
 - 🎵 **Play any `.wav` file** from disk.
 - 🗣️ **TTS speak-out** — Chinese/English speech via SiliconFlow CosyVoice2 (OpenAI-compatible API), downloaded to a temp `.wav` and played immediately.
 - ⏹️ **Stop** any currently playing sound.
-- 🔑 API key read **only** from the `SILICONFLOW_API_KEY` environment variable — no hardcoded secrets in source.
+- 🔑 TTS API key read **only** from the `SILICONFLOW_API_KEY` environment variable — no hardcoded secrets in source.
 - 📡 JSON-RPC 2.0 over stdio with LSP-style `Content-Length` framing — compatible with any MCP client.
 
 ## Tools
@@ -41,7 +41,7 @@ Most TTS-related MCP servers only *generate audio files*. None of them combine *
 
 - Windows (uses `winsound`, part of the standard library)
 - Python 3.8+ (only standard library modules are used)
-- A SiliconFlow API key — **only** needed for the `tts_speak` tool; all other tools work without it
+- A TTS API key (SiliconFlow) — **only** needed for the `tts_speak` tool; all other tools work without it
 
 ## Installation
 
@@ -62,13 +62,13 @@ The TTS test case is auto-skipped when `SILICONFLOW_API_KEY` is not set; all oth
 
 ## Configuration
 
-The API key is read from the environment variable `SILICONFLOW_API_KEY` at server start. It is **never** stored in source code or config files.
+The TTS API key is read from the environment variable `SILICONFLOW_API_KEY` at server start. It is **never** stored in source code or config files.
 
 ```bash
 export SILICONFLOW_API_KEY=your_key_here   # Windows PowerShell: $env:SILICONFLOW_API_KEY="your_key_here"
 ```
 
-Get a key at <https://cloud.siliconflow.cn>. All tools except `tts_speak` work without it.
+Get a TTS API key at <https://cloud.siliconflow.cn>. All tools except `tts_speak` work without it.
 
 ## Usage
 
