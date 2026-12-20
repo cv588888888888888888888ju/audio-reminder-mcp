@@ -2,7 +2,7 @@
 
 > 🔊 让 AI agent 通过你的 Windows 扬声器提醒你 —— 系统提示音、`.wav` 播放、TTS 语音喊话。
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Python](https://img.shields.io/badge/Python-3.8%2B-blue)](https://www.python.org/) ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE) [![Python](https://img.shields.io/badge/Python-3.8%2B-blue)](https://www.python.org/) ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6)
 
 一个 [MCP](https://modelcontextprotocol.io) 服务器（stdio 传输），让 AI agent 直接控制你的 Windows 扬声器。当 agent 需要你注意时，它可以播放系统提示音、播放任意 `.wav` 文件，或者通过 TTS **直接语音喊话**。
 
@@ -111,4 +111,4 @@ printf 'Content-Length: 112\r\n\r\n{"jsonrpc":"2.0","id":1,"method":"tools/call"
 
 ## 📄 许可证
 
-[MIT](LICENSE) © [cv588888888888888888888ju](https://github.com/cv588888888888888888888ju)
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) © [cv588888888888888888888ju](https://github.com/cv588888888888888888888ju)

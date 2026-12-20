@@ -2,7 +2,7 @@
 
 > 🔊 Let AI agents ping your Windows speakers — system sounds, `.wav` files, or spoken TTS reminders.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Python](https://img.shields.io/badge/Python-3.8%2B-blue)](https://www.python.org/) ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE) [![Python](https://img.shields.io/badge/Python-3.8%2B-blue)](https://www.python.org/) ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6)
 
 An [MCP](https://modelcontextprotocol.io) server (stdio transport) that gives AI agents direct control over your Windows speakers. When an agent needs your attention, it can play a system alert sound, play any `.wav` file, or **speak a message out loud** via TTS.
 
@@ -111,4 +111,4 @@ printf 'Content-Length: 112\r\n\r\n{"jsonrpc":"2.0","id":1,"method":"tools/call"
 
 ## 📄 License
 
-[MIT](LICENSE) © [cv588888888888888888888ju](https://github.com/cv588888888888888888888ju)
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) © [cv588888888888888888888ju](https://github.com/cv588888888888888888888ju)
